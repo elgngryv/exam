@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Bilik Testi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f6f3;
+        --surface: #ffffff;
+        --surface2: #f0eef9;
+        --purple: #6c3fc5;
+        --purple-light: #e8e0f9;
+        --purple-mid: #9b72e8;
+        --text: #1a1625;
+        --muted: #7a748a;
+        --border: #ddd8ee;
+        --correct: #2d7a4f;
+        --correct-bg: #eaf7ef;
+        --wrong: #c0392b;
+        --wrong-bg: #fdecea;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Source Sans 3", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 48px;
+      }
+
+      /* HEADER */
+      .header {
+        width: 100%;
+        max-width: 760px;
+        padding: 44px 24px 8px;
+        text-align: center;
+      }
+
+      .header-tag {
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: var(--purple);
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 700;
+        color: var(--purple);
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+      }
+
+      .sub {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+
+      /* PROGRESS */
+      .progress-wrap {
+        width: 100%;
+        max-width: 760px;
+        padding: 0 24px;
+        margin-bottom: 20px;
+      }
+
+      .progress-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+
+      .progress-label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .progress-count {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--purple);
+      }
+
+      .progress-bar {
+        height: 6px;
+        background: var(--border);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--purple), var(--purple-mid));
+        border-radius: 3px;
+        transition: width 0.4s ease;
+      }
+
+      /* DOT NAV */
+      .dot-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+        padding: 0 24px 16px;
+        max-width: 760px;
+        width: 100%;
+      }
+
+      .dot {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.18s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dot:hover {
+        border-color: var(--purple);
+        color: var(--purple);
+      }
+      .dot.active {
+        border-color: var(--purple);
+        background: var(--purple);
+        color: #fff;
+      }
+      .dot.answered {
+        border-color: var(--purple-mid);
+        background: var(--purple-light);
+        color: var(--purple);
+      }
+
+      /* QUIZ CARD */
+      .quiz-card {
+        width: 100%;
+        max-width: 760px;
+        padding: 0 24px;
+      }
+
+      .question-block {
+        display: none;
+      }
+      .question-block.active {
+        display: block;
+        animation: fadeUp 0.35s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 32px 30px;
+        box-shadow: 0 2px 16px rgba(108, 63, 197, 0.06);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .q-type-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 5px;
+      }
+
+      .badge-multi {
+        background: #ede8fb;
+        color: var(--purple);
+      }
+      .badge-open {
+        background: #fff3e6;
+        color: #c05a00;
+      }
+      .badge-bool {
+        background: #e6f4ff;
+        color: #1761a8;
+      }
+
+      .q-number {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .q-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.08rem;
+        font-weight: 600;
+        line-height: 1.55;
+        margin-bottom: 24px;
+        color: var(--text);
+      }
+
+      /* OPTIONS */
+      .options {
+        display: grid;
+        gap: 9px;
+      }
+
+      .option-btn {
+        background: var(--surface2);
+        border: 1.5px solid var(--border);
+        border-radius: 9px;
+        padding: 12px 16px;
+        cursor: pointer;
+        text-align: left;
+        color: var(--text);
+        font-family: "Source Sans 3", sans-serif;
+        font-size: 0.92rem;
+        font-weight: 400;
+        transition: all 0.18s;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+      }
+
+      .option-btn:hover:not(:disabled) {
+        border-color: var(--purple);
+        background: var(--purple-light);
+      }
+
+      .option-btn.selected {
+        border-color: var(--purple);
+        background: var(--purple-light);
+        font-weight: 600;
+      }
+
+      .option-btn.correct {
+        border-color: var(--correct);
+        background: var(--correct-bg);
+        color: var(--correct);
+        font-weight: 600;
+      }
+
+      .option-btn.wrong {
+        border-color: var(--wrong);
+        background: var(--wrong-bg);
+        color: var(--wrong);
+        font-weight: 600;
+      }
+
+      .opt-label {
+        font-size: 11px;
+        font-weight: 700;
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+        background: var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-family: "Source Sans 3", sans-serif;
+        transition: all 0.18s;
+      }
+
+      .option-btn.correct .opt-label {
+        background: var(--correct);
+        color: #fff;
+      }
+      .option-btn.wrong .opt-label {
+        background: var(--wrong);
+        color: #fff;
+      }
+      .option-btn.selected:not(.correct):not(.wrong) .opt-label {
+        background: var(--purple);
+        color: #fff;
+      }
+
+      /* OPEN ENDED */
+      .open-input {
+        width: 100%;
+        background: var(--surface2);
+        border: 1.5px solid var(--border);
+        border-radius: 9px;
+        padding: 12px 16px;
+        color: var(--text);
+        font-family: "Source Sans 3", sans-serif;
+        font-size: 0.95rem;
+        resize: vertical;
+        min-height: 90px;
+        outline: none;
+        transition: border-color 0.18s;
+      }
+
+      .open-input:focus {
+        border-color: var(--purple);
+      }
+
+      .open-hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+
+      /* BOOL */
+      .bool-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .bool-btn {
+        padding: 16px 12px;
+        border-radius: 10px;
+        border: 1.5px solid var(--border);
+        background: var(--surface2);
+        cursor: pointer;
+        font-family: "Source Sans 3", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        transition: all 0.18s;
+        text-align: center;
+        width: 100%;
+        display: block;
+      }
+
+      .bool-btn:hover:not(:disabled) {
+        transform: scale(1.03);
+      }
+
+      .bool-btn.yes-btn:hover:not(:disabled) {
+        border-color: var(--correct);
+        background: var(--correct-bg);
+        color: var(--correct);
+      }
+
+      .bool-btn.no-btn:hover:not(:disabled) {
+        border-color: var(--wrong);
+        background: var(--wrong-bg);
+        color: var(--wrong);
+      }
+
+      .bool-btn.sel-yes {
+        border-color: var(--correct);
+        background: var(--correct-bg);
+        color: var(--correct);
+      }
+
+      .bool-btn.sel-no {
+        border-color: var(--wrong);
+        background: var(--wrong-bg);
+        color: var(--wrong);
+      }
+
+      .bool-btn.sel-yes.wrong-ans {
+        border-color: var(--wrong);
+        background: var(--wrong-bg);
+        color: var(--wrong);
+      }
+
+      .bool-btn.sel-no.wrong-ans {
+        border-color: var(--wrong);
+        background: var(--wrong-bg);
+        color: var(--wrong);
+      }
+
+      .bool-btn.reveal-correct {
+        border-color: var(--correct);
+        background: var(--correct-bg);
+        color: var(--correct);
+      }
+
+      /* FEEDBACK */
+      .feedback {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.55;
+        display: none;
+      }
+
+      .feedback.show {
+        display: block;
+      }
+      .feedback.correct-fb {
+        background: var(--correct-bg);
+        color: var(--correct);
+        border: 1px solid #b2ddc4;
+      }
+      .feedback.wrong-fb {
+        background: var(--wrong-bg);
+        color: var(--wrong);
+        border: 1px solid #f0b8b2;
+      }
+      .feedback.info-fb {
+        background: var(--purple-light);
+        color: var(--purple);
+        border: 1px solid #c9b8f0;
+      }
+
+      /* NAV ROW */
+      .nav-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 22px;
+        gap: 10px;
+      }
+
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: "Source Sans 3", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+
+      .nav-btn:hover:not(:disabled) {
+        border-color: var(--purple);
+        color: var(--purple);
+      }
+      .nav-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .check-btn {
+        padding: 10px 26px;
+        border-radius: 8px;
+        border: none;
+        background: var(--purple);
+        color: #fff;
+        font-family: "Source Sans 3", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.18s;
+        letter-spacing: 0.3px;
+      }
+
+      .check-btn:hover {
+        background: #5830a8;
+      }
+
+      /* RESULTS */
+      .results-screen {
+        display: none;
+        width: 100%;
+        max-width: 760px;
+        padding: 0 24px;
+        animation: fadeUp 0.4s ease;
+      }
+
+      .results-screen.show {
+        display: block;
+      }
+
+      .result-card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 44px 36px;
+        text-align: center;
+        box-shadow: 0 2px 20px rgba(108, 63, 197, 0.08);
+      }
+
+      .score-ring {
+        width: 130px;
+        height: 130px;
+        margin: 0 auto 24px;
+        position: relative;
+      }
+
+      .score-ring svg {
+        transform: rotate(-90deg);
+      }
+
+      .score-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .score-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--purple);
+        line-height: 1;
+      }
+
+      .score-of {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .result-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: var(--text);
+      }
+
+      .result-sub {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .stat-box {
+        background: var(--surface2);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 10px;
+      }
+
+      .stat-val {
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+
+      .stat-val.c {
+        color: var(--correct);
+      }
+      .stat-val.w {
+        color: var(--wrong);
+      }
+      .stat-val.s {
+        color: var(--purple);
+      }
+      .stat-lbl {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .restart-btn {
+        padding: 13px 34px;
+        border-radius: 8px;
+        border: none;
+        background: var(--purple);
+        color: #fff;
+        font-family: "Source Sans 3", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+
+      .restart-btn:hover {
+        background: #5830a8;
+      }
+
+      .footer {
+        padding: 24px;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-tag">CSS · Bilik Testi</div>
+      <h1>CSS Quiz</h1>
+      <p class="sub">25 sual &nbsp;·&nbsp; variantlı, açıq, bəli/xeyr</p>
+    </div>
+
+    <div class="dot-nav" id="dotNav"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span class="progress-label">İrəliləyiş</span>
+        <span class="progress-count" id="progCount">1 / 25</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progFill" style="width: 4%"></div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quizCard"></div>
+
+    <div class="results-screen" id="resultsScreen">
+      <div class="result-card">
+        <div class="score-ring">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle
+              cx="65"
+              cy="65"
+              r="54"
+              fill="none"
+              stroke="#e8e0f9"
+              stroke-width="9" />
+            <circle
+              cx="65"
+              cy="65"
+              r="54"
+              fill="none"
+              stroke="url(#rgrad)"
+              stroke-width="9"
+              stroke-linecap="round"
+              id="scoreCircle"
+              stroke-dasharray="339.3"
+              stroke-dashoffset="339.3" />
+            <defs>
+              <linearGradient id="rgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6c3fc5" />
+                <stop offset="100%" stop-color="#9b72e8" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-text">
+            <span class="score-num" id="scoreNum">0</span>
+            <span class="score-of" id="scoreOf">/25</span>
+          </div>
+        </div>
+        <div class="result-title" id="resultTitle">Nəticə</div>
+        <div class="result-sub" id="resultSub"></div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-val c" id="correctCount">0</div>
+            <div class="stat-lbl">Düzgün</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val w" id="wrongCount">0</div>
+            <div class="stat-lbl">Yanlış</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val s" id="skipCount">0</div>
+            <div class="stat-lbl">Ötürülmüş</div>
+          </div>
+        </div>
+        <button class="restart-btn" onclick="restartQuiz()">
+          ↺ Yenidən Başla
+        </button>
+      </div>
+    </div>
+
+    <div class="footer">CSS Bilik Testi · Azərbaycan dili</div>
+
+    <script>
+      const questions = [
+        {
+          type: "multi",
+          q: 'CSS-də "cascading" (şəlalə) nə deməkdir?',
+          opts: [
+            "Üslubların yuxarıdan aşağıya bir-birinin üzərinə tətbiq edilməsi",
+            "Animasiyaların hərəkəti",
+            "HTML elementlərinin sıralanması",
+            "Şəkillərin yüklənmə sürəti",
+          ],
+          answer: 0,
+          explain:
+            "Cascading — üslubların mənbəyə, spesifiklik və sıraya görə birləşdirilməsidir.",
+        },
+
+        {
+          type: "multi",
+          q: "display: flex; yazıldıqda konteynerin birbaşa uşaqları nə olur?",
+          opts: ["Block element", "Flex item", "Inline element", "Grid item"],
+          answer: 1,
+          explain:
+            "Flex konteynerinin birbaşa uşaqları flex item (çevik element) olur.",
+        },
+
+        {
+          type: "multi",
+          q: "CSS-də specificity hansı sıra ilə düzülür — yüksəkdən aşağıya?",
+          opts: [
+            "element → class → id → inline",
+            "inline → id → class → element",
+            "class → id → element → inline",
+            "id → element → inline → class",
+          ],
+          answer: 1,
+          explain: "Spesifiklik: inline > id > class > element.",
+        },
+
+        {
+          type: "multi",
+          q: "position: absolute; olan element hansı elementə görə yerləşir?",
+          opts: [
+            "Həmişə body-yə görə",
+            "Yaxın ata elementinə görə (positioned ata)",
+            "Həmişə viewport-a görə",
+            "Öz qardaşına görə",
+          ],
+          answer: 1,
+          explain:
+            "Absolute element, position dəyəri static olmayan ən yaxın ata elementinə görə yerləşir.",
+        },
+
+        {
+          type: "multi",
+          q: "box-sizing: border-box; nə edir?",
+          opts: [
+            "Yalnız border-ı hesaba qatır",
+            "Padding və border-ı ümumi ölçüyə daxil edir",
+            "Elementi gizlədir",
+            "Margin-i sıfıra endirər",
+          ],
+          answer: 1,
+          explain:
+            'border-box ilə padding+border ümumi ölçüyə daxil edilir, element "şişmir".',
+        },
+
+        {
+          type: "multi",
+          q: "z-index işləməsi üçün element hansı xüsusiyyətə malik olmalıdır?",
+          opts: [
+            "display: flex olmalıdır",
+            "position dəyəri static-dən fərqli olmalıdır",
+            "Hər hansı animasiya olmalıdır",
+            "overflow: hidden olmalıdır",
+          ],
+          answer: 1,
+          explain:
+            "z-index yalnız position: static olmayan elementlərə təsir edir.",
+        },
+
+        {
+          type: "multi",
+          q: "CSS Grid-də fr vahidi nəyi bildirir?",
+          opts: [
+            "Piksel dəyəri",
+            "Boş məkanın payı (fraction)",
+            "Font ölçüsü",
+            "Faiz dəyəri",
+          ],
+          answer: 1,
+          explain:
+            "fr — grid konteynerindəki mövcud boş məkanın mütənasib payını göstərir.",
+        },
+
+        {
+          type: "multi",
+          q: ":nth-child(2n+1) seçicisi nəyi seçir?",
+          opts: [
+            "Cüt uşaqları",
+            "Tək saylı uşaqları (1, 3, 5...)",
+            "Yalnız 3-cü uşağı",
+            "Hər 2-ci uşağı",
+          ],
+          answer: 1,
+          explain: "2n+1 → 1, 3, 5, 7... — tək saylı uşaqları seçir.",
+        },
+
+        {
+          type: "multi",
+          q: "CSS transition shorthand-ın düzgün yazılışı hansıdır?",
+          opts: [
+            "transition: color 0.3s ease 0s;",
+            "transition: 0.3s color ease;",
+            "transition: ease color 0.3s;",
+            "transition: color ease;",
+          ],
+          answer: 0,
+          explain:
+            "Düzgün sıra: property | duration | timing-function | delay.",
+        },
+
+        {
+          type: "multi",
+          q: "CSS custom property (dəyişən) necə elan edilir?",
+          opts: [
+            "$renk: red;",
+            "@renk: red;",
+            "--renk: red;",
+            "var-renk: red;",
+          ],
+          answer: 2,
+          explain:
+            "CSS custom property -- prefiksi ilə elan edilir: --renk: red;",
+        },
+
+        {
+          type: "multi",
+          q: "CSS-də transparent açar sözü nə edir?",
+          opts: [
+            "color: none;",
+            "color: transparent;",
+            "color: clear;",
+            "color: empty;",
+          ],
+          answer: 1,
+          explain: "transparent — tam şəffaf rəngi bildirir.",
+        },
+
+        {
+          type: "multi",
+          q: "CSS Grid-də grid-template-areas istifadəsi nə verir?",
+          opts: [
+            "Animasiya tərtibi",
+            "Ad verilmiş ərazilərlə vizual layout planı",
+            "Rəng dəyişkənliyi",
+            "Responsive font ölçüsü",
+          ],
+          answer: 1,
+          explain:
+            "grid-template-areas adlandırılmış ərazilərlə vizual layout xəritəsi çəkməyə imkan verir.",
+        },
+
+        // OPEN
+        {
+          type: "open",
+          q: "margin: 10px 20px 30px 40px; yazıldıqda hər tərəfin dəyəri nə olur? (Yuxarı, Sağ, Aşağı, Sol)",
+          hint: "TRBL qaydası: yuxarı → sağ → aşağı → sol",
+          modelAnswer: "Yuxarı: 10px | Sağ: 20px | Aşağı: 30px | Sol: 40px",
+        },
+
+        {
+          type: "open",
+          q: "CSS Flexbox-da justify-content və align-items arasındakı fərq nədir?",
+          hint: "Əsas ox (main axis) və çarpaz ox (cross axis)",
+          modelAnswer:
+            "justify-content əsas oxu (default: üfüqi), align-items çarpaz oxu (default: şaquli) idarə edir.",
+        },
+
+        {
+          type: "open",
+          q: "CSS-də pseudo-element ilə pseudo-class arasında fərq nədir?",
+          hint: "::before, ::after vs :hover, :focus",
+          modelAnswer:
+            "Pseudo-class elementlə əlaqəli vəziyyəti (:hover), pseudo-element isə əlavə vizual hissə (::before) yaradır.",
+        },
+
+        {
+          type: "open",
+          q: "CSS-də em və rem vahidlərinin fərqini izah edin.",
+          hint: "Ata element font-size vs kök element font-size",
+          modelAnswer:
+            "em — ata elementin font-size-ına, rem — kök (html) elementin font-size-ına görə hesablanır.",
+        },
+
+        {
+          type: "open",
+          q: "CSS @media query nədir? Nümunə yazın.",
+          hint: "@media (max-width: 768px) { ... }",
+          modelAnswer:
+            "Media query ekran ölçüsünə görə fərqli üslub tətbiq etməyə imkan verir. Nümunə: @media (max-width:768px) { body { font-size:14px; } }",
+        },
+
+        {
+          type: "open",
+          q: "CSS-də display: none; ilə visibility: hidden; arasındakı fərq nədir?",
+          hint: "Elementin tutduğu yerə diqqət et.",
+          modelAnswer:
+            "display:none elementi sənəd axınından tam çıxarır və yer tutmur. visibility:hidden isə elementi görünməz edir, amma səhifədəki yeri qalır.",
+        },
+
+        {
+          type: "open",
+          q: "CSS-də transform: translate(), scale() və rotate() funksiyalarının fərqini izah edin.",
+          hint: "Mövqenin dəyişməsi, ölçünün dəyişməsi və fırlatma",
+          modelAnswer:
+            "translate() elementi hərəkət etdirir, scale() ölçüsünü böyüdür və ya kiçildir, rotate() isə elementi müəyyən bucaq altında fırladır.",
+        },
+
+        // BOOL
+        {
+          type: "bool",
+          q: "CSS-də visibility: hidden; olan element sənəd axınında yer tutur?",
+          answer: true,
+          explain:
+            "DOĞRU. visibility:hidden elementi gizlədir amma yeri qalır. display:none isə tamamilə çıxarır.",
+        },
+
+        {
+          type: "bool",
+          q: "CSS-də inline elementlərə width və height vermək mümkündür?",
+          answer: false,
+          explain:
+            "YANLIŞ. Inline elementlər (span, a) width/height qəbul etmir. Bunun üçün display:inline-block lazımdır.",
+        },
+
+        {
+          type: "bool",
+          q: "position: fixed; olan element scroll zamanı ekranda sabit qalır?",
+          answer: true,
+          explain:
+            "DOĞRU. fixed elementi viewport-a görə yerləşir və scroll-da hərəkət etmir.",
+        },
+
+        {
+          type: "bool",
+          q: "CSS Grid yalnız iki ölçülü (2D) layout üçün nəzərdə tutulub?",
+          answer: true,
+          explain:
+            "DOĞRU. Grid həm sütun, həm sıra ilə (2D) işləyir. Flexbox isə bir istiqamətdə (1D) işləyir.",
+        },
+
+        {
+          type: "bool",
+          q: "CSS-də !important istifadəsi həmişə tövsiyə olunur?",
+          answer: false,
+          explain:
+            "YANLIŞ. !important kaskadı pozur, kodu çətinləşdirir; yalnız məcburi hallarda istifadə edilməlidir.",
+        },
+
+        {
+          type: "bool",
+          q: "CSS animasiyasında animation-fill-mode: forwards; yazıldıqda animasiya bitdikdən sonra son kadrın üslubu saxlanılır?",
+          answer: true,
+          explain:
+            "DOĞRU. forwards — animasiya bitdikdən sonra son keyframe vəziyyətini saxlayır.",
+        },
+      ];
+
+      let current = 0;
+      let answers = new Array(questions.length).fill(null);
+      let checked = new Array(questions.length).fill(false);
+
+      function buildDots() {
+        const nav = document.getElementById("dotNav");
+        nav.innerHTML = "";
+        questions.forEach((_, i) => {
+          const d = document.createElement("button");
+          d.className = "dot" + (i === 0 ? " active" : "");
+          d.textContent = i + 1;
+          d.onclick = () => goTo(i);
+          d.id = "dot" + i;
+          nav.appendChild(d);
+        });
+      }
+
+      function buildQuestions() {
+        const card = document.getElementById("quizCard");
+        card.innerHTML = "";
+        questions.forEach((q, i) => {
+          const block = document.createElement("div");
+          block.className = "question-block" + (i === 0 ? " active" : "");
+          block.id = "q" + i;
+          block.innerHTML = renderQuestion(q, i);
+          card.appendChild(block);
+        });
+      }
+
+      function renderQuestion(q, i) {
+        const typeMap = {
+          multi: ["badge-multi", "⬡ Variantlı"],
+          open: ["badge-open", "✎ Açıq tip"],
+          bool: ["badge-bool", "◉ Bəli / Xeyr"],
+        };
+        const [cls, lbl] = typeMap[q.type];
+        const isLast = i === questions.length - 1;
+
+        let body = "";
+        if (q.type === "multi") {
+          body =
+            '<div class="options">' +
+            q.opts
+              .map(
+                (o, j) =>
+                  `<button class="option-btn" id="opt${i}_${j}" onclick="selectOpt(${i},${j})">
+          <span class="opt-label">${String.fromCharCode(65 + j)}</span>
+          <span>${o}</span>
+        </button>`,
+              )
+              .join("") +
+            "</div>";
+        } else if (q.type === "open") {
+          body = `<textarea class="open-input" id="open${i}" placeholder="Cavabınızı burada yazın..." oninput="onOpenInput(${i})"></textarea>
+            <div class="open-hint">💡 İpucu: ${q.hint}</div>`;
+        } else {
+          body = `<div class="bool-options">
+      <button class="bool-btn yes-btn" id="boolT${i}" onclick="selectBool(${i}, true)">✓ &nbsp;Bəli</button>
+      <button class="bool-btn no-btn"  id="boolF${i}" onclick="selectBool(${i}, false)">✗ &nbsp;Xeyr</button>
+    </div>`;
+        }
+
+        return `
+    <div class="card">
+      <div class="card-top">
+        <span class="q-type-badge ${cls}">${lbl}</span>
+        <span class="q-number">Sual ${i + 1} / ${questions.length}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${body}
+      <div class="feedback" id="fb${i}"></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goTo(${i - 1})" ${i === 0 ? "disabled" : ""}>← Əvvəlki</button>
+      <button class="check-btn" id="checkBtn${i}" onclick="handleCheck(${i})">${isLast ? "✓ Bitir" : "✓ Yoxla"}</button>
+      <button class="nav-btn" onclick="goTo(${i + 1})" ${isLast ? "disabled" : ""}>Növbəti →</button>
+    </div>`;
+      }
+
+      function selectOpt(qi, oi) {
+        if (checked[qi]) return;
+        answers[qi] = oi;
+        for (let j = 0; j < questions[qi].opts.length; j++) {
+          const b = document.getElementById("opt" + qi + "_" + j);
+          b.classList.toggle("selected", j === oi);
+        }
+        markDotAnswered(qi);
+      }
+
+      function selectBool(qi, val) {
+        if (checked[qi]) return;
+        answers[qi] = val;
+        const btnT = document.getElementById("boolT" + qi);
+        const btnF = document.getElementById("boolF" + qi);
+        // Clear classes
+        btnT.className = "bool-btn yes-btn";
+        btnF.className = "bool-btn no-btn";
+        if (val === true) btnT.classList.add("sel-yes");
+        if (val === false) btnF.classList.add("sel-no");
+        markDotAnswered(qi);
+      }
+
+      function onOpenInput(qi) {
+        const v = document.getElementById("open" + qi).value.trim();
+        answers[qi] = v.length > 0 ? v : null;
+        markDotAnswered(qi);
+      }
+
+      function markDotAnswered(qi) {
+        const d = document.getElementById("dot" + qi);
+        if (!d.classList.contains("active")) d.classList.add("answered");
+      }
+
+      function handleCheck(qi) {
+        // Check if at least one question has been answered
+        const anyAnswered = answers.some((a) => a !== null);
+        if (!anyAnswered) {
+          shake(document.getElementById("checkBtn" + qi));
+          return;
+        }
+
+        // Check all answered-but-not-yet-checked questions
+        questions.forEach((q, i) => {
+          if (!checked[i] && answers[i] !== null) {
+            checkAnswerSilent(i);
+          }
+        });
+
+        // Update all check button labels
+        questions.forEach((_, i) => {
+          const btn = document.getElementById("checkBtn" + i);
+          if (btn)
+            btn.textContent =
+              i === questions.length - 1 ? "📊 Nəticəyə bax" : "→ Növbəti";
+        });
+
+        // Show results
+        showResults();
+      }
+
+      // Checks a single question without changing button labels (used by handleCheck)
+      function checkAnswerSilent(qi) {
+        const q = questions[qi];
+        const fb = document.getElementById("fb" + qi);
+
+        if (q.type === "multi") {
+          if (answers[qi] === null) return;
+          checked[qi] = true;
+          const correct = q.answer;
+          for (let j = 0; j < q.opts.length; j++) {
+            const b = document.getElementById("opt" + qi + "_" + j);
+            b.onclick = null;
+            if (j === correct) b.classList.add("correct");
+            else if (j === answers[qi]) b.classList.add("wrong");
+            b.classList.remove("selected");
+          }
+          const ok = answers[qi] === correct;
+          fb.className = "feedback show " + (ok ? "correct-fb" : "wrong-fb");
+          fb.textContent = (ok ? "✓ Düzgün! " : "✗ Yanlış. ") + q.explain;
+        } else if (q.type === "bool") {
+          if (answers[qi] === null) return;
+          checked[qi] = true;
+          const correct = q.answer;
+          const ok = answers[qi] === correct;
+          const btnT = document.getElementById("boolT" + qi);
+          const btnF = document.getElementById("boolF" + qi);
+          btnT.onclick = null;
+          btnF.onclick = null;
+          btnT.className = "bool-btn yes-btn";
+          btnF.className = "bool-btn no-btn";
+          if (answers[qi] === true)
+            btnT.classList.add(ok ? "sel-yes" : "sel-yes wrong-ans");
+          if (answers[qi] === false)
+            btnF.classList.add(ok ? "sel-no" : "sel-no wrong-ans");
+          if (correct === true) btnT.classList.add("reveal-correct");
+          if (correct === false) btnF.classList.add("reveal-correct");
+          fb.className = "feedback show " + (ok ? "correct-fb" : "wrong-fb");
+          fb.textContent = (ok ? "✓ Düzgün! " : "✗ Yanlış. ") + q.explain;
+        } else {
+          checked[qi] = true;
+          fb.className = "feedback show info-fb";
+          fb.innerHTML =
+            "📝 Nümunə cavab: <strong>" + q.modelAnswer + "</strong>";
+        }
+
+        document.getElementById("dot" + qi).classList.add("answered");
+      }
+
+      function shake(el) {
+        el.style.animation = "none";
+        el.offsetHeight;
+        el.style.animation = "shakebtn 0.3s ease";
+        setTimeout(() => (el.style.animation = ""), 350);
+      }
+
+      function goTo(i) {
+        if (i < 0 || i >= questions.length) return;
+        document.getElementById("q" + current).classList.remove("active");
+        document.getElementById("dot" + current).classList.remove("active");
+        current = i;
+        document.getElementById("q" + current).classList.add("active");
+        const dot = document.getElementById("dot" + current);
+        dot.classList.add("active");
+        updateProgress();
+      }
+
+      function updateProgress() {
+        document.getElementById("progCount").textContent =
+          current + 1 + " / " + questions.length;
+        document.getElementById("progFill").style.width =
+          ((current + 1) / questions.length) * 100 + "%";
+      }
+
+      function showResults() {
+        document.getElementById("quizCard").style.display = "none";
+        document.getElementById("dotNav").style.display = "none";
+        document.querySelector(".progress-wrap").style.display = "none";
+
+        const total = questions.length;
+        const autoScore = questions.reduce((acc, q, i) => {
+          if (!checked[i]) return acc;
+          if (q.type === "multi")
+            return acc + (answers[i] === q.answer ? 1 : 0);
+          if (q.type === "bool") return acc + (answers[i] === q.answer ? 1 : 0);
+          return acc + (answers[i] && answers[i].length > 0 ? 1 : 0);
+        }, 0);
+
+        const wrongC = questions.reduce((a, q, i) => {
+          if (!checked[i] || q.type === "open") return a;
+          return a + (answers[i] !== q.answer ? 1 : 0);
+        }, 0);
+        const skipC = checked.filter((c) => !c).length;
+
+        document.getElementById("scoreNum").textContent = autoScore;
+        document.getElementById("correctCount").textContent = autoScore;
+        document.getElementById("wrongCount").textContent = wrongC;
+        document.getElementById("skipCount").textContent = skipC;
+
+        const pct = (autoScore / total) * 100;
+        const circ = 339.3;
+        setTimeout(() => {
+          const c = document.getElementById("scoreCircle");
+          c.style.transition = "stroke-dashoffset 1.2s ease";
+          c.style.strokeDashoffset = circ - (pct / 100) * circ;
+        }, 100);
+
+        let title, sub;
+        if (pct >= 88) {
+          title = "🏆 Əla!";
+          sub = "CSS üzrə mükəmməl bilik!";
+        } else if (pct >= 70) {
+          title = "👍 Yaxşı!";
+          sub = "CSS-i yaxşı bilirsən.";
+        } else if (pct >= 50) {
+          title = "📚 Orta";
+          sub = "Bəzi mövzuları dərinləşdir.";
+        } else {
+          title = "💪 Çalış!";
+          sub = "CSS-i daha çox məşq et.";
+        }
+
+        document.getElementById("resultTitle").textContent = title;
+        document.getElementById("resultSub").textContent = sub;
+        document.getElementById("resultsScreen").classList.add("show");
+      }
+
+      function restartQuiz() {
+        current = 0;
+        answers = new Array(questions.length).fill(null);
+        checked = new Array(questions.length).fill(false);
+        document.getElementById("resultsScreen").classList.remove("show");
+        document.getElementById("quizCard").style.display = "";
+        document.getElementById("dotNav").style.display = "";
+        document.querySelector(".progress-wrap").style.display = "";
+        buildDots();
+        buildQuestions();
+        updateProgress();
+      }
+
+      buildDots();
+      buildQuestions();
+      updateProgress();
+    </script>
+
+    <style>
+      @keyframes shakebtn {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+    </style>
+  </body>
+</html>
