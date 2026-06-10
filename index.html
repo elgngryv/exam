@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Bilik Testi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-tag">CSS · Bilik Testi</div>
+      <h1>CSS Quiz</h1>
+      <p class="sub">25 sual &nbsp;·&nbsp; variantlı, açıq, bəli/xeyr</p>
+    </div>
+
+    <div class="dot-nav" id="dotNav"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span class="progress-label">İrəliləyiş</span>
+        <span class="progress-count" id="progCount">1 / 25</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progFill" style="width: 4%"></div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quizCard"></div>
+
+    <div class="results-screen" id="resultsScreen">
+      <div class="result-card">
+        <div class="score-ring">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle
+              cx="65"
+              cy="65"
+              r="54"
+              fill="none"
+              stroke="#e8e0f9"
+              stroke-width="9" />
+            <circle
+              cx="65"
+              cy="65"
+              r="54"
+              fill="none"
+              stroke="url(#rgrad)"
+              stroke-width="9"
+              stroke-linecap="round"
+              id="scoreCircle"
+              stroke-dasharray="339.3"
+              stroke-dashoffset="339.3" />
+            <defs>
+              <linearGradient id="rgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6c3fc5" />
+                <stop offset="100%" stop-color="#9b72e8" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-text">
+            <span class="score-num" id="scoreNum">0</span>
+            <span class="score-of" id="scoreOf">/25</span>
+          </div>
+        </div>
+        <div class="result-title" id="resultTitle">Nəticə</div>
+        <div class="result-sub" id="resultSub"></div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-val c" id="correctCount">0</div>
+            <div class="stat-lbl">Düzgün</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val w" id="wrongCount">0</div>
+            <div class="stat-lbl">Yanlış</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val s" id="skipCount">0</div>
+            <div class="stat-lbl">Ötürülmüş</div>
+          </div>
+        </div>
+        <button class="restart-btn" onclick="restartQuiz()">
+          ↺ Yenidən Başla
+        </button>
+      </div>
+    </div>
+
+    <div class="footer">CSS Bilik Testi · Azərbaycan dili</div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
